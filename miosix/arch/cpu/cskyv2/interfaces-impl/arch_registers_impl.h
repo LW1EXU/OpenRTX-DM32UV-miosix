@@ -21,7 +21,11 @@
 #define HRC7000_T2_CURVAL    HRC7000_TMR(1u,0x04u)
 #define HRC7000_T2_CTRL      HRC7000_TMR(1u,0x08u)   /* b0 en, b1 reload, b2 imask */
 #define HRC7000_T2_EOI       HRC7000_TMR(1u,0x0cu)   /* READ clears Timer2 IRQ */
+/* DW timer input clock (APB). The board may override it with a compiler flag:
+ * the HD2 runs APB at 42 MHz (measured on silicon), the DM-32UV at 84 MHz. */
+#ifndef HRC7000_TIMER_HZ
 #define HRC7000_TIMER_HZ     42000000u           /* measured on silicon */
+#endif
 
 /* ---- PIC interrupt controller @ 0x17000000 ------------------------------ */
 #define HRC7000_PIC_BASE     0x17000000u

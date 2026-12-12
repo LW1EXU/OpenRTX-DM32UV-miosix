@@ -12,7 +12,9 @@
 
 namespace miosix {
 
-void IRQsystemReboot()
+//Weak: a board whose boot path needs more than a jump (the DM-32UV has to put
+//its XIP flash controller back first) provides its own
+__attribute__((weak)) void IRQsystemReboot()
 {
     //Re-enter the BOOTROM reset entry. A clean
     //reboot must NOT jump to stage-1 0x03000000, which expects power-on
